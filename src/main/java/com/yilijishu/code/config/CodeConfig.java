@@ -10,15 +10,17 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class CodeConfig {
 
-    @Value("${com.yilijishu.code.generate.build.path}")
+    @Value("${com.yilijishu.code.generate.build.path:''}")
     private String buildPath;
 
+    @Value("${com.yilijishu.code.generate.build.entity-package:''}")
+    private String entityPackage;
 
 
     @Bean
     @ConditionalOnProperty(name = "com.yilijishu.code.generate.enabled", havingValue = "true")
-    public CodeGenerate codeGenerate(ApplicationContext applicationContext){
-        CodeGenerate codeGenerate = new CodeGenerate(applicationContext, buildPath);
+    public CodeGenerate codeGenerate(){
+        CodeGenerate codeGenerate = new CodeGenerate(buildPath, entityPackage);
         return codeGenerate;
     }
 
