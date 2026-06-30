@@ -175,13 +175,14 @@ public class CodeGenerate {
         sbf.append("import org.mapstruct.Mapper;\n");
         sbf.append("import org.mapstruct.factory.Mappers;\n");
         sbf.append("import java.util.List;\n");
+        sbf.append("import com.yilijishu.utils.jackson.LocalDateTimeMapper;\n");
         sbf.append("import ").append(packageDto).append(".").append(entityName).append("Dto").append(";\n");
         sbf.append("\n");
         // import end
 
         //class start
         sbf.append("\n");
-        sbf.append("@Mapper\n");
+        sbf.append("@Mapper(uses = LocalDateTimeMapper.class)\n");
         sbf.append("public interface ").append(entityName).append("Maptruct ").append(" {\n");
         sbf.append("\n");
         sbf.append("\n");
@@ -242,9 +243,6 @@ public class CodeGenerate {
         sbf.append("import org.springframework.beans.factory.annotation.Autowired;\n");
         sbf.append("import org.springframework.web.bind.annotation.*;\n");
         sbf.append("\n");
-        sbf.append("\n");
-        sbf.append("\n");
-        sbf.append("\n");
         // import end
 
         //class start
@@ -290,7 +288,6 @@ public class CodeGenerate {
         sbf.append("\n");
         sbf.append("\n");
 
-        sbf.append("\n");
         sbf.append("}");
         sbf.append("\n");
         //class end
@@ -493,21 +490,18 @@ public class CodeGenerate {
         sbf.append("    private " + className + "Manager manager;");
         sbf.append("\n");
         sbf.append("\n");
-        sbf.append("\n");
         sbf.append("    @Override");
         sbf.append("\n");
-        sbf.append("    public Integer insert(WorkerUserInfo p) {");
+        sbf.append("    public Integer insert(" + className + " p) {");
         sbf.append("\n");
         sbf.append("        return manager.insert(p);");
         sbf.append("\n");
         sbf.append("    }");
         sbf.append("\n");
         sbf.append("\n");
-        sbf.append("\n");
-        sbf.append("\n");
         sbf.append("    @Override");
         sbf.append("\n");
-        sbf.append("    public Integer insertAll(List<WorkerUserInfo> p) {");
+        sbf.append("    public Integer insertAll(List<" + className + "> p) {");
         sbf.append("\n");
         sbf.append("        return manager.insertAll(p);");
         sbf.append("\n");
@@ -515,10 +509,9 @@ public class CodeGenerate {
         sbf.append("\n");
         sbf.append("\n");
         sbf.append("\n");
-        sbf.append("\n");
         sbf.append("    @Override");
         sbf.append("\n");
-        sbf.append("    public Integer update(WorkerUserInfo p) {");
+        sbf.append("    public Integer update(" + className + " p) {");
         sbf.append("\n");
         sbf.append("        return manager.update(p);");
         sbf.append("\n");
@@ -526,30 +519,27 @@ public class CodeGenerate {
         sbf.append("\n");
 
         sbf.append("\n");
-        sbf.append("\n");
         sbf.append("    @Override");
         sbf.append("\n");
-        sbf.append("    public Integer updateIfNot(WorkerUserInfo p) {");
+        sbf.append("    public Integer updateIfNot(" + className + " p) {");
         sbf.append("\n");
         sbf.append("        return manager.updateNotIfNull(p);");
         sbf.append("\n");
         sbf.append("    }");
         sbf.append("\n");
         sbf.append("\n");
-        sbf.append("\n");
         sbf.append("    @Override");
         sbf.append("\n");
-        sbf.append("    public Integer delete(WorkerUserInfo p) {");
+        sbf.append("    public Integer delete(" + className + " p) {");
         sbf.append("\n");
         sbf.append("        return manager.delete(p);");
         sbf.append("\n");
         sbf.append("    }");
         sbf.append("\n");
         sbf.append("\n");
-        sbf.append("\n");
         sbf.append("    @Override");
         sbf.append("\n");
-        sbf.append("    public PageData<List<WorkerUserInfo>> selectByPage(WorkerUserInfo p, Page page) {");
+        sbf.append("    public PageData<List<" + className + ">> selectByPage(" + className + " p, Page page) {");
         sbf.append("\n");
         sbf.append("        return manager.selectPage(p, page);");
         sbf.append("\n");
@@ -559,23 +549,20 @@ public class CodeGenerate {
         sbf.append("\n");
         sbf.append("    @Override");
         sbf.append("\n");
-        sbf.append("    public List<WorkerUserInfo> select(WorkerUserInfo p) {");
+        sbf.append("    public List<" + className + "> select(" + className + " p) {");
         sbf.append("\n");
         sbf.append("        return manager.select(p);");
         sbf.append("\n");
         sbf.append("    }");
         sbf.append("\n");
         sbf.append("\n");
-        sbf.append("\n");
         sbf.append("    @Override");
         sbf.append("\n");
-        sbf.append("    public WorkerUserInfo get(WorkerUserInfo p) {");
+        sbf.append("    public " + className + " get(" + className + " p) {");
         sbf.append("\n");
         sbf.append("        return manager.get(p);");
         sbf.append("\n");
         sbf.append("    }");
-        sbf.append("\n");
-        sbf.append("\n");
         sbf.append("\n");
         sbf.append("}");
         sbf.append("\n");
