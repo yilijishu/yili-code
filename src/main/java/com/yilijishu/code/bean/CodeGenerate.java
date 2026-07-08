@@ -248,7 +248,7 @@ public class CodeGenerate {
         //class start
         sbf.append("\n");
         sbf.append("@RestController\n");
-        sbf.append("@RequestMapping(\"/api\")\n");
+        sbf.append("@RequestMapping(\"/"+ CamelUnderUtil.underName(entityName) +"\")\n");
         sbf.append("public class ").append(entityName).append("Controller ").append(" {\n");
         sbf.append("\n");
         sbf.append("\n");
@@ -256,7 +256,7 @@ public class CodeGenerate {
         sbf.append("    private " + entityName + "Service service;\n");
         sbf.append("\n");
         sbf.append("\n");
-        sbf.append("    @GetMapping(\"/" + CamelUnderUtil.underName(entityName) + "\")\n");
+        sbf.append("    @GetMapping\n");
         sbf.append("    public ApiResult<PageData<List<" + entityName + ">>> query(" + entityName + "Dto q,\n");
         sbf.append("                                                              @RequestParam(value = \"pageNum\", defaultValue = \"1\", required = false) Integer pageNum,\n");
         sbf.append("                                                              @RequestParam(value = \"pageSize\", defaultValue = \"20\", required = false) Integer pageSize) {\n");
@@ -266,7 +266,7 @@ public class CodeGenerate {
         sbf.append("    }\n");
         sbf.append("\n");
         sbf.append("\n");
-        sbf.append("    @PostMapping(\"/" + CamelUnderUtil.underName(entityName) + "\")\n");
+        sbf.append("    @PostMapping\n");
         sbf.append("    public ApiResult<" + entityName + "Dto> saveAndUpdate(@RequestBody " + entityName + "Dto q) {\n");
         sbf.append("        " + entityName + " result = " + entityName + "Maptruct.INSTANCE.convert(q);\n");
         sbf.append("        if (q.getId() != null && q.getId() > 0) {\n");
@@ -278,7 +278,7 @@ public class CodeGenerate {
         sbf.append("    }\n");
         sbf.append("\n");
         sbf.append("\n");
-        sbf.append("    @GetMapping(\"/" + CamelUnderUtil.underName(entityName) + "/{id}\")\n");
+        sbf.append("    @GetMapping(\"/{id}\")\n");
         sbf.append("    public ApiResult<" + entityName + "Dto> get(@PathVariable(\"id\") Long id) {\n");
         sbf.append("        " + entityName + " p = new " + entityName + "();\n");
         sbf.append("        p.setId(id);\n");
@@ -413,7 +413,7 @@ public class CodeGenerate {
         sbf.append("    Integer update(" + className + " p);");
         sbf.append("\n");
         sbf.append("\n");
-        sbf.append("    Integer updateIfNot(" + className + " p);");
+        sbf.append("    Integer updateAll(" + className + " p);");
         sbf.append("\n");
         sbf.append("\n");
         sbf.append("    Integer delete(" + className + " p);");
@@ -521,9 +521,9 @@ public class CodeGenerate {
         sbf.append("\n");
         sbf.append("    @Override");
         sbf.append("\n");
-        sbf.append("    public Integer updateIfNot(" + className + " p) {");
+        sbf.append("    public Integer updateAll(" + className + " p) {");
         sbf.append("\n");
-        sbf.append("        return manager.updateNotIfNull(p);");
+        sbf.append("        return manager.updateAll(p);");
         sbf.append("\n");
         sbf.append("    }");
         sbf.append("\n");
