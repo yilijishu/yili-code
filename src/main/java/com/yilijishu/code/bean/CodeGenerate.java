@@ -8,6 +8,7 @@ import com.yilijishu.utils.PackageUtils;
 import com.yilijishu.utils.YiliCodePathUtils;
 
 import java.lang.reflect.Field;
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -16,6 +17,8 @@ public class CodeGenerate {
     private String buildPath;
 
     private String entityPackage;
+
+    private List<String> ignoreNames;
 
 
     private static final String STR_SERVICE = "service";
@@ -27,9 +30,13 @@ public class CodeGenerate {
     private static final String STR_WEB = "web";
 
 
-    public CodeGenerate(String buildPath, String entityPackage) {
+    public CodeGenerate(String buildPath, String entityPackage, List<String> ignoreNames) {
         this.buildPath = buildPath;
         this.entityPackage = entityPackage;
+        this.ignoreNames = ignoreNames;
+        if(this.ignoreNames == null) {
+            this.ignoreNames = new ArrayList<>();
+        }
         build();
     }
 
@@ -57,41 +64,56 @@ public class CodeGenerate {
                 //Dto
                 String packageDto = basePackage.concat(".").concat(STR_DTO);
                 String dto = buildDto(className, packageDto, beanClass);
-                FileUtil.writeFileWhenFileNotFound(dto, dtoFullPath);
+
+                if(!ignoreNames.contains(className.concat("Dto"))) {
+                    FileUtil.writeFileWhenFileNotFound(dto, dtoFullPath);
+                }
 
                 //mapstruct
                 String packageMap = basePackage.concat(".").concat(STR_MAPTRUCT);
                 StringBuffer map = buildMap(classFullName, className, packageDto, packageMap);
-                FileUtil.writeFileWhenFileNotFound(map.toString(), mapFullPath);
+                if(!ignoreNames.contains(className.concat("Maptruct"))) {
+                    FileUtil.writeFileWhenFileNotFound(map.toString(), mapFullPath);
+                }
 
 
 
                 //mapper
                 String packageMapper = basePackage.concat(".").concat(STR_MAPPER);
                 StringBuffer mapper = buildMapper(classFullName, className, packageMapper);
-                FileUtil.writeFileWhenFileNotFound(mapper.toString(), mapperFullPath);
+                if(!ignoreNames.contains(className.concat("Mapper"))) {
+                    FileUtil.writeFileWhenFileNotFound(mapper.toString(), mapperFullPath);
+                }
 
                 //manager
                 String packageManager = basePackage.concat(".").concat(STR_MANAGER);
                 String mapperFullClassName = packageMapper.concat(".").concat(className).concat("Mapper");
                 StringBuffer manager = buildManager(classFullName, className, packageManager, mapperFullClassName);
-                FileUtil.writeFileWhenFileNotFound(manager.toString(), managerFullPath);
+                if(!ignoreNames.contains(className.concat("Manager"))) {
+                    FileUtil.writeFileWhenFileNotFound(manager.toString(), managerFullPath);
+                }
 
                 //service
                 String packageService = basePackage.concat(".").concat(STR_SERVICE);
                 StringBuffer service = buildService(classFullName, className, packageService);
-                FileUtil.writeFileWhenFileNotFound(service.toString(), serviceFullPath);
+                if(!ignoreNames.contains(className.concat("Service"))) {
+                    FileUtil.writeFileWhenFileNotFound(service.toString(), serviceFullPath);
+                }
 
                 //serviceImpl
                 String packageServiceImpl = packageService.concat(".").concat(STR_SERVICE_IMPL);
                 StringBuffer serviceImpl = buildServiceImpl(classFullName, className, packageService, packageManager, packageServiceImpl);
-                FileUtil.writeFileWhenFileNotFound(serviceImpl.toString(), serviceImplFullPath);
+                if(!ignoreNames.contains(className.concat("ServiceImpl"))) {
+                    FileUtil.writeFileWhenFileNotFound(serviceImpl.toString(), serviceImplFullPath);
+                }
 
 
                 //web
                 String packageWeb = basePackage.concat(".").concat(STR_WEB);
                 StringBuffer web = buildWeb(classFullName, className, packageDto, packageMap, packageService, packageWeb);
-                FileUtil.writeFileWhenFileNotFound(web.toString(), webFullPath);
+                if(!ignoreNames.contains(className.concat("Controller"))) {
+                    FileUtil.writeFileWhenFileNotFound(web.toString(), webFullPath);
+                }
 
             }
             System.out.println("代码生成完成");
@@ -257,11 +279,11 @@ public class CodeGenerate {
         sbf.append("\n");
         sbf.append("\n");
         sbf.append("    @GetMapping\n");
-        sbf.append("    public ApiResult<PageData<List<" + entityName + ">>> query(" + entityName + "Dto q,\n");
+        sbf.append("    public ApiResult<PageData<" + entityName + ">> query(" + entityName + "Dto q,\n");
         sbf.append("                                                              @RequestParam(value = \"pageNum\", defaultValue = \"1\", required = false) Integer pageNum,\n");
         sbf.append("                                                              @RequestParam(value = \"pageSize\", defaultValue = \"20\", required = false) Integer pageSize) {\n");
-        sbf.append("        PageData<List<" + entityName + ">> r = service.selectByPage(" + entityName + "Maptruct.INSTANCE.convert(q), new Page(pageNum, pageSize));\n");
-        sbf.append("        PageData<List<" + entityName + "Dto>> result = new PageData<>(" + entityName + "Maptruct.INSTANCE.reconvert(r.getData()), r.getPage());\n");
+        sbf.append("        PageData<" + entityName + "> r = service.selectByPage(" + entityName + "Maptruct.INSTANCE.convert(q), new Page(pageNum, pageSize));\n");
+        sbf.append("        PageData<" + entityName + "Dto> result = new PageData<>(" + entityName + "Maptruct.INSTANCE.reconvert(r.getData()), r.getPage());\n");
         sbf.append("        return ApiResult.resultSuccess(result);\n");
         sbf.append("    }\n");
         sbf.append("\n");
@@ -419,7 +441,7 @@ public class CodeGenerate {
         sbf.append("    Integer delete(" + className + " p);");
         sbf.append("\n");
         sbf.append("\n");
-        sbf.append("    PageData<List<" + className + ">> selectByPage(" + className + " p, Page page);");
+        sbf.append("    PageData<" + className + "> selectByPage(" + className + " p, Page page);");
         sbf.append("\n");
         sbf.append("\n");
         sbf.append("    List<" + className + "> select(" + className + " p);");
@@ -539,7 +561,7 @@ public class CodeGenerate {
         sbf.append("\n");
         sbf.append("    @Override");
         sbf.append("\n");
-        sbf.append("    public PageData<List<" + className + ">> selectByPage(" + className + " p, Page page) {");
+        sbf.append("    public PageData<" + className + "> selectByPage(" + className + " p, Page page) {");
         sbf.append("\n");
         sbf.append("        return manager.selectPage(p, page);");
         sbf.append("\n");

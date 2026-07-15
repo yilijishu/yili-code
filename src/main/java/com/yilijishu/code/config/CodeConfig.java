@@ -7,6 +7,8 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.List;
+
 @Configuration
 public class CodeConfig {
 
@@ -16,11 +18,14 @@ public class CodeConfig {
     @Value("${com.yilijishu.code.generate.build.entity-package:''}")
     private String entityPackage;
 
+    @Value("${com.yilijishu.code.generate.build.ignore-names:}")
+    private List<String> ignoreNames;
+
 
     @Bean
     @ConditionalOnProperty(name = "com.yilijishu.code.generate.enabled", havingValue = "true")
     public CodeGenerate codeGenerate(){
-        CodeGenerate codeGenerate = new CodeGenerate(buildPath, entityPackage);
+        CodeGenerate codeGenerate = new CodeGenerate(buildPath, entityPackage, ignoreNames);
         return codeGenerate;
     }
 
