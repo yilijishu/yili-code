@@ -1,1 +1,0 @@
-typeSearchIndex = [{"l":"BuildCode","h":"","u":""},{"l":"ClassUtils","h":"","u":""},{"l":"CodeConfig","h":"","u":""},{"l":"CodeGenerate","h":"","u":""},{"l":"SwaggerDescrEntity","h":"","u":""},{"l":"TableClassScanner","h":"","u":""},{"l":"所有类","h":"","u":"allclasses-index.html"}]
