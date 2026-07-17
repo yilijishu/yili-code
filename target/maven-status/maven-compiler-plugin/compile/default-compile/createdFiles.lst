@@ -1,5 +1,7 @@
 com/yilijishu/code/utils/TableClassScanner.class
 com/yilijishu/code/bean/CodeGenerate.class
 com/yilijishu/code/utils/ClassUtils.class
-com/yilijishu/code/package-info.class
+com/yilijishu/code/ann/SwaggerDescrEntity.class
 com/yilijishu/code/config/CodeConfig.class
+com/yilijishu/code/bean/BuildCode.class
+com/yilijishu/code/package-info.class

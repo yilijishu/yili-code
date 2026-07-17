@@ -1,1 +1,1 @@
-packageSearchIndex = [{"l":"com.yilijishu.code","h":"","u":""},{"l":"com.yilijishu.code.bean","h":"","u":""},{"l":"com.yilijishu.code.config","h":"","u":""},{"l":"com.yilijishu.code.utils","h":"","u":""},{"l":"所有程序包","h":"","u":"allpackages-index.html"}]
+packageSearchIndex = [{"l":"com.yilijishu.code","h":"","u":""},{"l":"com.yilijishu.code.ann","h":"","u":""},{"l":"com.yilijishu.code.bean","h":"","u":""},{"l":"com.yilijishu.code.config","h":"","u":""},{"l":"com.yilijishu.code.utils","h":"","u":""},{"l":"所有程序包","h":"","u":"allpackages-index.html"}]
